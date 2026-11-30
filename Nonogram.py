@@ -257,10 +257,14 @@ solution2 = [[0, 1, 0, 1],
              [1, 0, 1, 0],
              [0, 1, 0, 0]]
 
+
 set1 = Set(3, solution1)
 labels = Labels(solution1)
 
-submit_button = Submit(window, '', set1)
+set2 = Set(4, solution2)
+labels = Labels(solution2)
+
+submit_button = Submit(window, '', set2)
 
 # event loop
 window.mainloop()
