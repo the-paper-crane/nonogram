@@ -92,6 +92,28 @@ class Set():
     def output_set_info(self):
         return {'List': self.set_list, 'Solution': self.solution}
 
+#
+class Select(ctk.CTkButton):
+    def __init__(self, width, height, container, text, back_colour,
+        hover_colour, x_place, y_place):
+        # widget geometry
+        self.width = width
+        self.height = height
+        # (place) coordinates
+        self.x = x_place
+        self.y = y_place
+        # parent
+        self.container = container
+        # text
+        self.text = text
+        # colours
+        self.bc = back_colour
+        self.hc = hover_colour
+
+        super().__init__(self.container, width = self.width, height = self.height, 
+                        text = self.text, fg_color = self.bc, hover_color = self.hc)
+        super().place(x = self.x, y = self.y)
+
 
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
@@ -241,7 +263,10 @@ def convert_to_bitmap(set_object):
 
 
 window = Window(600, 600)
+'''
 grid = Grid(window, 540, 540, 2, 85, 85, '#212121')
+
+
 
 # solutions
 
@@ -265,6 +290,9 @@ set2 = Set(4, solution2)
 labels = Labels(solution2)
 
 submit_button = Submit(window, '', set2)
+'''
+
+start = Select(60, 60, window, 'Start', '#2255D6', '#FFFFFF', 100, 100)
 
 # event loop
 window.mainloop()
