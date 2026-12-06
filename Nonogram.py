@@ -94,7 +94,7 @@ class Set():
 
 #
 class Select(ctk.CTkButton):
-    def __init__(self, width, height, container, text, back_colour,
+    def __init__(self, width, height, container, text, text_scale, back_colour,
         hover_colour, x_place, y_place):
         # widget geometry
         self.width = width
@@ -106,14 +106,14 @@ class Select(ctk.CTkButton):
         self.container = container
         # text
         self.text = text
+        self.style = ('Noto Sans', text_scale, 'bold')
         # colours
         self.bc = back_colour
         self.hc = hover_colour
 
         super().__init__(self.container, width = self.width, height = self.height, 
-                        text = self.text, fg_color = self.bc, hover_color = self.hc)
+                        text = self.text, font = self.style, fg_color = self.bc, hover_color = self.hc)
         super().place(x = self.x, y = self.y)
-
 
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
@@ -292,7 +292,8 @@ labels = Labels(solution2)
 submit_button = Submit(window, '', set2)
 '''
 
-start = Select(60, 60, window, 'Start', '#2255D6', '#FFFFFF', 100, 100)
+start = Select(180, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200)
+options = Select(180, 60, window, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 200, 265)
 
 # event loop
 window.mainloop()
