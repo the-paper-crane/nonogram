@@ -103,7 +103,7 @@ class Select(ctk.CTkButton):
         self.x = x_place
         self.y = y_place
         # parent
-        self.container = container
+        self.parent = container
         # text
         self.text = text
         self.style = ('Noto Sans', text_scale, 'bold')
@@ -111,8 +111,31 @@ class Select(ctk.CTkButton):
         self.bc = back_colour
         self.hc = hover_colour
 
-        super().__init__(self.container, width = self.width, height = self.height, 
+        super().__init__(self.parent, width = self.width, height = self.height, 
                         text = self.text, font = self.style, fg_color = self.bc, hover_color = self.hc)
+        super().place(x = self.x, y = self.y)
+
+#
+class Toggle(ctk.CTkSegmentedButton):
+    def __init__(self, width, height, container, options, back_colour, 
+            select_colour, x_place, y_place):
+        # geometry
+        self.width = width
+        self.height = height
+        # parent
+        self.parent = container
+        # text
+        self.options = options
+        # colour
+        self.bc = back_colour
+        self.sc = select_colour
+        # position
+        self.x = x_place
+        self.y = y_place
+
+        super().__init__(self.parent, width = self.width, height = self.height,
+                    values = self.options, fg_color = self.bc, 
+                    selected_color = self.sc)
         super().place(x = self.x, y = self.y)
 
 # template to check response to Set solution
@@ -294,6 +317,7 @@ submit_button = Submit(window, '', set2)
 
 start = Select(180, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200)
 options = Select(180, 60, window, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 200, 265)
+scale = Toggle(120, 30, window, ['2.2', '3.3'], '#2D2D2D', '#4D6091', 200, 335)
 
 # event loop
 window.mainloop()
