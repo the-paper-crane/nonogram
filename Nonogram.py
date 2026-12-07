@@ -118,7 +118,8 @@ class Select(ctk.CTkButton):
 #
 class Toggle(ctk.CTkSegmentedButton):
     def __init__(self, width, height, container, options, back_colour, 
-            select_colour, x_place, y_place):
+            select_colour, unselected_colour, u_hover_colour, s_hover_colour,
+            x_place, y_place):
         # geometry
         self.width = width
         self.height = height
@@ -129,13 +130,17 @@ class Toggle(ctk.CTkSegmentedButton):
         # colour
         self.bc = back_colour
         self.sc = select_colour
+        self.uc = unselected_colour
+        self.shc = s_hover_colour
+        self.uhc = u_hover_colour
         # position
         self.x = x_place
         self.y = y_place
 
         super().__init__(self.parent, width = self.width, height = self.height,
                     values = self.options, fg_color = self.bc, 
-                    selected_color = self.sc)
+                    selected_color = self.sc, unselected_color = self.uc,
+                    selected_hover_color = self.shc, unselected_hover_color = self.uhc)
         super().place(x = self.x, y = self.y)
 
 # template to check response to Set solution
@@ -289,8 +294,6 @@ window = Window(600, 600)
 '''
 grid = Grid(window, 540, 540, 2, 85, 85, '#212121')
 
-
-
 # solutions
 
 # 3 x 3
@@ -315,9 +318,10 @@ labels = Labels(solution2)
 submit_button = Submit(window, '', set2)
 '''
 
-start = Select(180, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200)
-options = Select(180, 60, window, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 200, 265)
-scale = Toggle(120, 30, window, ['2.2', '3.3'], '#2D2D2D', '#4D6091', 200, 335)
+start = Select(165, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200)
+options = Select(165, 60, window, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 200, 265)
+scale = Toggle(110, 50, window, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
+                '#383838', '#2A427F', 230, 145)
 
 # event loop
 window.mainloop()
