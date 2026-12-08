@@ -3,6 +3,9 @@
 import tkinter as tk
 import customtkinter as ctk
 
+# numerical
+import numpy as np
+
 ctk.set_appearance_mode("dark")
 
 # template to create a ctk window
@@ -95,7 +98,9 @@ class Set():
 #
 class Select(ctk.CTkButton):
     def __init__(self, width, height, container, text, text_scale, back_colour,
-        hover_colour, x_place, y_place):
+        hover_colour, x_place, y_place, command = None):
+        # command
+        self.com = command
         # widget geometry
         self.width = width
         self.height = height
@@ -112,7 +117,8 @@ class Select(ctk.CTkButton):
         self.hc = hover_colour
 
         super().__init__(self.parent, width = self.width, height = self.height, 
-                        text = self.text, font = self.style, fg_color = self.bc, hover_color = self.hc)
+                        text = self.text, font = self.style, fg_color = self.bc, 
+                        hover_color = self.hc, command = self.com)
         super().place(x = self.x, y = self.y)
 
 #
@@ -120,6 +126,8 @@ class Toggle(ctk.CTkSegmentedButton):
     def __init__(self, width, height, container, options, back_colour, 
             select_colour, unselected_colour, u_hover_colour, s_hover_colour,
             x_place, y_place):
+        # state
+        self.state = '2 x 2'
         # geometry
         self.width = width
         self.height = height
@@ -142,6 +150,10 @@ class Toggle(ctk.CTkSegmentedButton):
                     selected_color = self.sc, unselected_color = self.uc,
                     selected_hover_color = self.shc, unselected_hover_color = self.uhc)
         super().place(x = self.x, y = self.y)
+        super().set(self.state)
+    
+    def set_state(self):
+        self.state = self.get()
 
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
@@ -289,36 +301,24 @@ def convert_to_bitmap(set_object):
         bits.append(local_bits)
     return bits
 
+def start_solve():
+    scale.set_state()
+    set_pass = int(scale.get().split()[0])
+
+    solution = np.random.randint(0, 2, size = (set_pass, set_pass)).tolist()
+
+    set1 = Set(set_pass, solution)
+    labels = Labels(solution)
+
+    submit_button = Submit(window, '', set1)
+    start.destroy()
+    options.destroy()
+    scale.destroy()
 
 window = Window(600, 600)
-'''
 grid = Grid(window, 540, 540, 2, 85, 85, '#212121')
 
-# solutions
-
-# 3 x 3
-
-solution1 = [[1, 0, 1],
-             [0, 1, 1],
-             [1, 1, 0]]
-
-set1 = Set(3, solution1)
-labels = Labels(solution1)
-
-# 4 x 4
-
-solution2 = [[0, 1, 0, 1],
-             [1, 1, 0, 1],
-             [1, 0, 1, 0],
-             [0, 1, 0, 0]]
-
-set2 = Set(4, solution2)
-labels = Labels(solution2)
-
-submit_button = Submit(window, '', set2)
-'''
-
-start = Select(165, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200)
+start = Select(165, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200, start_solve)
 options = Select(165, 60, window, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 200, 265)
 scale = Toggle(110, 50, window, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
                 '#383838', '#2A427F', 230, 145)
