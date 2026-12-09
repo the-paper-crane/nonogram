@@ -29,9 +29,10 @@ class Window(ctk.CTk, tk.Tk):
 
 # template to create a ctk button
 class Box(ctk.CTkButton):
-    def __init__(self, width, height, r, c):
+    def __init__(self, parent, width, height, r, c):
 
         # attributes
+        self.grid = parent
         # geometry
         self.box_width = width
         self.box_height = height
@@ -52,7 +53,7 @@ class Box(ctk.CTkButton):
         self.start_box_colour, self.start_hover = self.box_colour_map[0]
 
         # instantiate a Box using ctk button super class
-        super().__init__(grid, width = self.box_width, height = self.box_height, text = '',
+        super().__init__(self.grid, width = self.box_width, height = self.box_height, text = '',
         corner_radius = 0, fg_color = self.start_box_colour, hover_color = self.start_hover, 
         border_width = self.grid_space, border_color = self.border_colour, command = self.switch)
         # place in grid format
@@ -70,10 +71,11 @@ class Box(ctk.CTkButton):
 
 # template to create a grid of Boxes
 class Set():
-    def __init__(self, scale, solution):
+    def __init__(self, parent, scale, solution):
         
         # attributes
         # define a set
+        self.grid = parent
         self.set_list = []
         self.solution = solution
         
@@ -87,7 +89,7 @@ class Set():
         for r in range(self.scale):
             contents = []
             for c in range(self.scale):
-                box = Box(60, 60, r, c)
+                box = Box(self.grid, 60, 60, r, c)
                 contents.append(box)
             self.set_list.append(contents)
 
@@ -119,7 +121,7 @@ class Select(ctk.CTkButton):
         super().__init__(self.parent, width = self.width, height = self.height, 
                         text = self.text, font = self.style, fg_color = self.bc, 
                         hover_color = self.hc, command = self.com)
-        super().place(x = self.x, y = self.y)
+        super().grid(row = self.x, column = self.y)
 
 #
 class Toggle(ctk.CTkSegmentedButton):
@@ -157,7 +159,7 @@ class Toggle(ctk.CTkSegmentedButton):
 
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
-    def __init__(self, parent, text, display_set):
+    def __init__(self, parent, text, display_set, x_place, y_place):
 
         # attributes
         # parent widget
@@ -171,23 +173,27 @@ class Submit(ctk.CTkButton):
         self.c_radius = 0
 
         # style properties
-        self.button_colour = '#212121'
-        self.hover = '#282828'
+        self.button_colour = '#2D2D2D'
+        self.hover = '#323232'
 
         # text
         self.text_contents = text
+
+        # place
+        self.x = x_place
+        self.y = y_place
         
         # instantiate a ctk button using the super class
         super().__init__(self.container, width = self.button_width, height = self.button_height, 
         text = self.text_contents, corner_radius = self.c_radius, fg_color = self.button_colour, 
         hover_color = self.hover, command = self.set_check)
         # place using fixed coordinates
-        super().place(x = 425, y = 85)        
+        super().place(x = self.x, y = self.y)     
 
     # 
     def set_check(self):
         if convert_to_bitmap(self.display_set) == self.display_set.output_set_info()['Solution']:
-            print('+')
+            results_panel()
         else:
             print('-')
 
@@ -214,16 +220,17 @@ class Grid(ctk.CTkFrame):
 
         # instantiate the ctk frame object
         super().__init__(master, width = self.frame_width, height = self.frame_height, 
-        fg_color = self.back_colour)
+        fg_color = self.back_colour, )
         # place in window using x, y coordinates
         super().place(x = self.x, y = self.y)
 
 
 # template to create a ctk Label for corresponding box patterns
 class Label(ctk.CTkLabel):
-    def __init__(self, width, height, r, c):
+    def __init__(self, parent, width, height, r, c):
         
         # attributes
+        self.grid = parent
         # geometry
         self.label_width = width
         self.label_height = height
@@ -238,16 +245,17 @@ class Label(ctk.CTkLabel):
         self.label_colour = '#ffffff'
 
         # instantiate a Label using ctk label super class
-        super().__init__(grid, width = self.label_width, height = self.label_height, text = '')
+        super().__init__(self.grid, width = self.label_width, height = self.label_height, text = '')
         # place in grid format
         super().grid(row = self.row, column = self.column)
 
 
 # template to create all labels for a corresponding set
 class Labels():
-    def __init__(self, set_solution):
+    def __init__(self, label_parent, set_solution):
 
         # attributes
+        self.grid = label_parent
         #
         self.row_reference = convert_to_labels(set_solution)
         self.column_reference = convert_to_labels(list(zip(*set_solution)))
@@ -259,10 +267,10 @@ class Labels():
     # create a range of labels to go beside each row and column
     def place_labels(self):
         for r in range(self.scale):
-            label = Label(60, 60, r, self.scale)
+            label = Label(self.grid, 60, 60, r, self.scale)
             label.configure(text = format_labels(self.row_reference[r], '   '))
         for c in range(self.scale):
-            label = Label(60, 60, self.scale, c)
+            label = Label(self.grid, 60, 60, self.scale, c)
             label.configure(text = format_labels(self.column_reference[c], '\n'))
 
 
@@ -302,26 +310,34 @@ def convert_to_bitmap(set_object):
     return bits
 
 def start_solve():
+    global _grid
+
+    start_grid.destroy()
     scale.set_state()
     set_pass = int(scale.get().split()[0])
 
+    _grid = Grid(window, 425, 425, 2, 85, 85, '#212121')
+    _grid.grid_propagate(False)
+    solve_grid = Grid(_grid, 1025, 1025, 2, 85, 85, '#2D2D2D')
     solution = np.random.randint(0, 2, size = (set_pass, set_pass)).tolist()
 
-    set1 = Set(set_pass, solution)
-    labels = Labels(solution)
+    set1 = Set(solve_grid, set_pass, solution)
+    labels = Labels(solve_grid, solution)
 
-    submit_button = Submit(window, '', set1)
-    start.destroy()
-    options.destroy()
-    scale.destroy()
+    submit_button = Submit(_grid, '', set1, 310, 85)
+
+def results_panel():
+    _grid.destroy()
+    panel = Grid(window, 225, 225, 2, 85, 85, '#212121')
 
 window = Window(600, 600)
-grid = Grid(window, 540, 540, 2, 85, 85, '#212121')
+start_grid = Grid(window, 250, 250, 2, 85, 85, '#212121')
+start_grid.grid_propagate(False)
 
-start = Select(165, 60, window, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 200, 200, start_solve)
-options = Select(165, 60, window, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 200, 265)
-scale = Toggle(110, 50, window, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
-                '#383838', '#2A427F', 230, 145)
+start = Select(165, 60, start_grid, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 1, 0, start_solve)
+options = Select(165, 60, start_grid, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 2, 0)
+scale = Toggle(110, 50, start_grid, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
+                '#383838', '#2A427F', 0, 0)
 
 # event loop
 window.mainloop()
