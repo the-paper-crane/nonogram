@@ -4,6 +4,7 @@ import tkinter as tk
 import customtkinter as ctk
 
 # numerical
+import time
 import numpy as np
 
 ctk.set_appearance_mode("dark")
@@ -299,7 +300,7 @@ def format_labels(n_list, separator):
     return separator.join(s_list)
 
 
-# a function to convert a set object to a matrix of bits
+# a function to convert a set object to a matrix of bits (bitmap)
 def convert_to_bitmap(set_object):
     bits = []
     for box_list in set_object.set_list:
@@ -311,7 +312,9 @@ def convert_to_bitmap(set_object):
 
 def start_solve():
     global _grid
+    global start_time
 
+    start_time = time.perf_counter()
     start_grid.destroy()
     scale.set_state()
     set_pass = int(scale.get().split()[0])
@@ -327,8 +330,14 @@ def start_solve():
     submit_button = Submit(_grid, '', set1, 0, 1)
 
 def results_panel():
+    solve = time.perf_counter() - start_time
     _grid.destroy()
-    panel = Grid(window, 225, 225, 2, 85, 85, '#212121')
+
+    panel = Grid(window, 225, 225, 2, 0, 0, '#212121')
+    panel.grid_propagate(False)
+
+    score = Label(panel, 25, 25, 0, 0)
+    score.configure(text = f'{round(solve, 2)}', padx = 60, pady = 60)
 
 window = Window(600, 600)
 start_grid = Grid(window, 250, 250, 2, 85, 85, '#212121')
