@@ -28,7 +28,7 @@ class Window(ctk.CTk, tk.Tk):
         self.wm_iconphoto(False, icon_path)
 
 
-# template to create a ctk button
+# template to create a ctk button for a grid
 class Box(ctk.CTkButton):
     def __init__(self, parent, width, height, r, c):
 
@@ -98,7 +98,8 @@ class Set():
     def output_set_info(self):
         return {'List': self.set_list, 'Solution': self.solution}
 
-#
+
+# template to create an interface button
 class Select(ctk.CTkButton):
     def __init__(self, width, height, container, text, text_scale, back_colour,
         hover_colour, x_grid, y_grid, command = None):
@@ -124,7 +125,8 @@ class Select(ctk.CTkButton):
                         hover_color = self.hc, command = self.com)
         super().grid(row = self.x, column = self.y, padx = 43, pady = 2)
 
-#
+
+# template to create a set of options in a toggle
 class Toggle(ctk.CTkSegmentedButton):
     def __init__(self, width, height, container, options, back_colour, 
             select_colour, unselected_colour, u_hover_colour, s_hover_colour,
@@ -157,6 +159,7 @@ class Toggle(ctk.CTkSegmentedButton):
     
     def set_state(self):
         self.state = self.get()
+
 
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
@@ -310,6 +313,7 @@ def convert_to_bitmap(set_object):
         bits.append(local_bits)
     return bits
 
+# a procedure called after start is clicked, create solve grid
 def start_solve():
     global _grid
     global start_time
@@ -329,6 +333,7 @@ def start_solve():
 
     submit_button = Submit(_grid, '', set1, 0, 1)
 
+# a procedure to present the solve results, including time
 def results_panel():
     solve = time.perf_counter() - start_time
     _grid.destroy()
