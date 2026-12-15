@@ -294,14 +294,12 @@ def convert_to_labels(set_data):
         contents.append(row)
     return contents
 
-
 # a function to enable vertical stacking in a label
 def format_labels(n_list, separator):
     # convert the list integers to strings
     s_list = [str(n) for n in n_list]
     # output a formatted string using variable separator
     return separator.join(s_list)
-
 
 # a function to convert a set object to a matrix of bits (bitmap)
 def convert_to_bitmap(set_object):
