@@ -8,6 +8,7 @@ import time
 import numpy as np
 
 from hints import convert_to_labels, format_labels
+from builder import prompt_solution
 
 ctk.set_appearance_mode("dark")
 
@@ -303,7 +304,7 @@ def start_solve():
     _grid = Grid(window, 425, 425, 2, 85, 85, '#212121')
     _grid.grid_propagate(False)
     solve_grid = Grid(_grid, 1025, 1025, 2, 0, 0, '#2D2D2D')
-    solution = np.random.randint(0, 2, size = (set_pass, set_pass)).tolist()
+    solution = prompt_solution(set_pass)
 
     set1 = Set(solve_grid, set_pass, solution)
     labels = Labels(solve_grid, solution)
