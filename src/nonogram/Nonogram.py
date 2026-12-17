@@ -5,10 +5,10 @@ import customtkinter as ctk
 
 # numerical
 import time
-import numpy as np
 
 from hints import convert_to_labels, format_labels
 from builder import prompt_solution
+from compare import is_solved
 
 ctk.set_appearance_mode("dark")
 
@@ -101,6 +101,16 @@ class Set():
     def output_set_info(self):
         return {'List': self.set_list, 'Solution': self.solution}
 
+    # a function to convert a set object to a matrix of bits (bitmap)
+    def convert_to_bitmap(self):
+        bits = []
+        for box_list in self.set_list:
+            local_bits = []
+            for box in box_list:
+                local_bits.append(box.is_flipped)
+            bits.append(local_bits)
+        return bits
+
 
 # template to create an interface button
 class Select(ctk.CTkButton):
@@ -171,8 +181,7 @@ class Submit(ctk.CTkButton):
         # attributes
         # parent widget
         self.container = parent
-
-        self.display_set = display_set
+        self.display = display_set
 
         # geometry
         self.button_width = 60
@@ -199,11 +208,11 @@ class Submit(ctk.CTkButton):
 
     # 
     def set_check(self):
-        if convert_to_bitmap(self.display_set) == self.display_set.output_set_info()['Solution']:
+        if is_solved(self.display.convert_to_bitmap(), self.display.solution):
             results_panel()
         else:
             print('-')
-
+        
 
 # template to create a ctk Frame for a grid of Boxes
 class Grid(ctk.CTkFrame):
@@ -280,16 +289,6 @@ class Labels():
             label = Label(self.grid, 60, 60, self.scale, c)
             label.configure(text = format_labels(self.column_reference[c], '\n'))
 
-
-# a function to convert a set object to a matrix of bits (bitmap)
-def convert_to_bitmap(set_object):
-    bits = []
-    for box_list in set_object.set_list:
-        local_bits = []
-        for box in box_list:
-            local_bits.append(box.is_flipped)
-        bits.append(local_bits)
-    return bits
 
 # a procedure called after start is clicked, create solve grid
 def start_solve():
