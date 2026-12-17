@@ -107,7 +107,7 @@ class Set():
         for box_list in self.set_list:
             local_bits = []
             for box in box_list:
-                local_bits.append(box.is_flipped)
+                local_bits.append(int(box.is_flipped))
             bits.append(local_bits)
         return bits
 
