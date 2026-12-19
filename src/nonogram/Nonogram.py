@@ -12,24 +12,6 @@ from compare import is_solved
 
 ctk.set_appearance_mode("dark")
 
-# template to create a ctk window
-class Window(ctk.CTk, tk.Tk):
-    def __init__(self, width, height):
-        super().__init__()
-
-        # scale attributes
-        self.geo_width = width
-        self.geo_height = height
-
-        self.geometry(f"{self.geo_width}x{self.geo_height}")
-
-        # switch / set icon
-        self.set_icon(tk.PhotoImage(file = "/home/crane/Pictures/Google Icons/BoxIcon.png"))
-        self.title("Nonogram")
-
-    def set_icon(self, icon_path):
-        self.wm_iconphoto(False, icon_path)
-
 # a procedure called after start is clicked, create solve grid
 def start_solve():
     global _grid
