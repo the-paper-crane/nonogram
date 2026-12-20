@@ -25,3 +25,7 @@ class Link():
         self.display = None
 
         self.start_time = None
+    
+    def set_grid(self):
+        start_grid = Grid(window, 250, 250, 2, 85, 85, '#212121')
+        start_grid.grid_propagate(False)
