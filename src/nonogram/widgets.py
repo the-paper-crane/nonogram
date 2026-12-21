@@ -109,12 +109,12 @@ class Toggle(ctk.CTkSegmentedButton):
 
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
-    def __init__(self, parent, text, display_set, x_grid, y_grid):
+    def __init__(self, parent, text, command, x_grid, y_grid):
 
         # attributes
         # parent widget
         self.container = parent
-        self.display = display_set
+        self.connect = command
 
         # geometry
         self.button_width = 60
@@ -135,16 +135,9 @@ class Submit(ctk.CTkButton):
         # instantiate a ctk button using the super class
         super().__init__(self.container, width = self.button_width, height = self.button_height, 
         text = self.text_contents, corner_radius = self.c_radius, fg_color = self.button_colour, 
-        hover_color = self.hover, command = self.set_check)
+        hover_color = self.hover, command = self.connect)
         # place using fixed coordinates
-        super().grid(row = self.x, column = self.y, padx = 25, pady = 25)     
-
-    # 
-    def set_check(self):
-        if is_solved(self.display.convert_to_bitmap(), self.display.solution):
-            results_panel()
-        else:
-            print('-')
+        super().grid(row = self.x, column = self.y, padx = 25, pady = 25)
 
 
 # template to create a ctk Label for corresponding box patterns

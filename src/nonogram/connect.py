@@ -24,10 +24,14 @@ class Window(ctk.CTk, tk.Tk):
     def set_icon(self, icon_path):
         self.wm_iconphoto(False, icon_path)
 
+#
 class Link():
     def __init__(self):
         self.window = Window(600, 600)
         self.display = None
+
+        self.set = None
+        self.solution = None
 
         self.start_time = None
     
