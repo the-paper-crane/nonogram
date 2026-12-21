@@ -29,3 +29,11 @@ class Link():
     def set_grid(self):
         start_grid = Grid(window, 250, 250, 2, 85, 85, '#212121')
         start_grid.grid_propagate(False)
+
+        self.window.mainloop()
+
+    '''
+    def start_solve(self):
+        self.start_time = time.perf_counter()
+        self.display.destroy()
+    '''

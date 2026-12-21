@@ -43,9 +43,6 @@ def results_panel():
     score = Label(panel, 25, 25, 0, 0)
     score.configure(text = f'{round(solve, 2)}', padx = 60, pady = 60)
 
-window = Window(600, 600)
-start_grid = Grid(window, 250, 250, 2, 85, 85, '#212121')
-start_grid.grid_propagate(False)
 
 scale = Toggle(110, 50, start_grid, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
                 '#383838', '#2A427F', 0, 0)
