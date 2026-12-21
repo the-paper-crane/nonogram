@@ -172,7 +172,8 @@ class Label(ctk.CTkLabel):
         super().grid(row = self.row, column = self.column)
 
 
-# template to create a ctk Frame for a grid of Boxes
+# template to create a ctk Frame for either a grid
+# of Boxes or a display screen
 class Grid(ctk.CTkFrame):
     def __init__(self, master, width, height, radius, x_grid, y_grid, colour):
 
