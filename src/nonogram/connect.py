@@ -36,7 +36,7 @@ class Link():
         self.start_time = None
     
     def set_page(self):
-        start_page = Start_Page(window, self)
+        start_page = Start_Page(self.window, self)
         start_page.grid_propagate(False)
         self.display = start_page
 
