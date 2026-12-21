@@ -1,6 +1,9 @@
 
 import time
 
+import tkinter as tk
+import customtkinter as ctk
+
 from display import Start_Grid
 
 # template to create a ctk window
@@ -32,7 +35,7 @@ class Link():
         start_grid = Start_Grid(window, self)
         start_grid.grid_propagate(False)
         self.display = start_grid
-        
+
         self.window.mainloop()
 
     '''
