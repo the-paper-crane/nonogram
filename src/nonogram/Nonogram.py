@@ -42,12 +42,3 @@ def results_panel():
 
     score = Label(panel, 25, 25, 0, 0)
     score.configure(text = f'{round(solve, 2)}', padx = 60, pady = 60)
-
-
-scale = Toggle(110, 50, start_grid, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
-                '#383838', '#2A427F', 0, 0)
-start = Select(165, 60, start_grid, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 1, 0, start_solve)
-options = Select(165, 60, start_grid, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 2, 0)
-
-# event loop
-window.mainloop()

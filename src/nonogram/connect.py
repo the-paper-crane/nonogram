@@ -1,6 +1,8 @@
 
 import time
 
+from display import Start_Grid
+
 # template to create a ctk window
 class Window(ctk.CTk, tk.Tk):
     def __init__(self, width, height):
@@ -27,7 +29,7 @@ class Link():
         self.start_time = None
     
     def set_grid(self):
-        start_grid = Grid(window, 250, 250, 2, 85, 85, '#212121')
+        start_grid = Start_Grid(window, self)
         start_grid.grid_propagate(False)
 
         self.window.mainloop()

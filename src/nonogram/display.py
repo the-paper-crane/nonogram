@@ -6,8 +6,9 @@ from widgets import Grid, Select, Toggle
 
 #
 class Start_Grid(Grid):
-    def __init__(self, parent):
+    def __init__(self, parent, link):
         self.parent = parent
+        self.link = link
         # display geometry
         self.width = 250
         self.height = 250
@@ -23,4 +24,9 @@ class Start_Grid(Grid):
             self.height, self.radius, self.x, 
             self.y, self.bc)
 
+    def set_widgets(self):
+        scale = Toggle(110, 50, self, ['2 x 2', '3 x 3'], '#2D2D2D', '#2F498C', '#323232',
+                '#383838', '#2A427F', 0, 0)
+        start = Select(165, 60, self, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 1, 0, self.link.start_solve)
+        options = Select(165, 60, self, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 2, 0)
 
