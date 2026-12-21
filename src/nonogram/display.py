@@ -6,7 +6,7 @@ from widgets import Frame, Select, Toggle
 from compare import is_solved
 
 #
-class Start_Page(Frame):
+class StartPage(Frame):
     def __init__(self, parent, link):
         self.parent = parent
         self.link = link
@@ -31,7 +31,7 @@ class Start_Page(Frame):
         start = Select(165, 60, self, 'S  T  A  R  T', 12, '#2D4A93', '#4D6091', 1, 0, self.link.start_solve)
         options = Select(165, 60, self, 'O  P  T  I  O  N  S', 12, '#2D4A93', '#4D6091', 2, 0)
 
-class Solve_Page(Frame):
+class SolvePage(Frame):
     def __init__(self, parent, link):
         self.parent = parent
         self.link = link
