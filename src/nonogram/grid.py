@@ -29,10 +29,6 @@ class Set():
                 contents.append(box)
             self.set_list.append(contents)
 
-    # returns a list of set objects and solution
-    def output_set_info(self):
-        return {'List': self.set_list, 'Solution': self.solution}
-
     # a function to convert a set object to a matrix of bits (bitmap)
     def convert_to_bitmap(self):
         bits = []
