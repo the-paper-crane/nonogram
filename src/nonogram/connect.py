@@ -31,7 +31,8 @@ class Link():
     def set_grid(self):
         start_grid = Start_Grid(window, self)
         start_grid.grid_propagate(False)
-
+        self.display = start_grid
+        
         self.window.mainloop()
 
     '''
