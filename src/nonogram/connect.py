@@ -4,7 +4,7 @@ import time
 import tkinter as tk
 import customtkinter as ctk
 
-from display import Start_Grid
+from display import Start_Page
 
 # template to create a ctk window
 class Window(ctk.CTk, tk.Tk):
@@ -31,10 +31,10 @@ class Link():
 
         self.start_time = None
     
-    def set_grid(self):
-        start_grid = Start_Grid(window, self)
-        start_grid.grid_propagate(False)
-        self.display = start_grid
+    def set_page(self):
+        start_page = Start_Page(window, self)
+        start_page.grid_propagate(False)
+        self.display = start_page
 
         self.window.mainloop()
 

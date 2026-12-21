@@ -2,10 +2,10 @@
 import tkinter as tk
 import customtkinter as ctk
 
-from widgets import Grid, Select, Toggle
+from widgets import Frame, Select, Toggle
 
 #
-class Start_Grid(Grid):
+class Start_Page(Frame):
     def __init__(self, parent, link):
         self.parent = parent
         self.link = link

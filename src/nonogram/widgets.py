@@ -174,7 +174,7 @@ class Label(ctk.CTkLabel):
 
 # template to create a ctk Frame for either a grid
 # of Boxes or a display screen
-class Grid(ctk.CTkFrame):
+class Frame(ctk.CTkFrame):
     def __init__(self, master, width, height, radius, x_grid, y_grid, colour):
 
         # attributes
