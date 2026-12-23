@@ -1,10 +1,13 @@
 
-import time
-
+# libraries
+# _ interface
 import tkinter as tk
 import customtkinter as ctk
-
+# __ pages
 from interface.display import StartPage, SolvePage, ResultsPage
+# _ time
+import time
+
 
 # template to create a ctk window
 class Window(ctk.CTk, tk.Tk):
