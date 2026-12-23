@@ -2,7 +2,7 @@
 import tkinter as tk
 import customtkinter as ctk
 
-from widgets import Frame, Select, Toggle, Submit, Label
+from interface.widgets import Frame, Select, Toggle, Submit, Label
 from compare import is_solved
 from builder import prompt_solution
 from grid import Set, Labels

@@ -2,7 +2,7 @@
 import tkinter as tk
 import customtkinter as ctk
 
-from widgets import Box, Label
+from interface.widgets import Box, Label
 from hints import convert_to_labels, format_labels
 
 # template to create a grid of Boxes

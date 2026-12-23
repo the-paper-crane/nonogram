@@ -1,4 +1,6 @@
 
+# libraries
+# _ interface
 import tkinter as tk
 import customtkinter as ctk
 
@@ -44,7 +46,6 @@ class Box(ctk.CTkButton):
         # configure instance's colour attributes
         self.configure(fg_color = set_box_colour, hover_color = set_hover_colour)
 
-
 # template to create an interface button
 class Select(ctk.CTkButton):
     def __init__(self, width, height, container, text, text_scale, back_colour,
@@ -70,7 +71,6 @@ class Select(ctk.CTkButton):
                         text = self.text, font = self.style, fg_color = self.bc, 
                         hover_color = self.hc, command = self.com)
         super().grid(row = self.x, column = self.y, padx = 43, pady = 2)
-
 
 # template to create a set of options in a toggle
 class Toggle(ctk.CTkSegmentedButton):
@@ -106,7 +106,6 @@ class Toggle(ctk.CTkSegmentedButton):
     def set_state(self):
         self.state = self.get()
 
-
 # template to check response to Set solution
 class Submit(ctk.CTkButton):
     def __init__(self, parent, text, command, x_grid, y_grid):
@@ -139,7 +138,6 @@ class Submit(ctk.CTkButton):
         # place using fixed coordinates
         super().grid(row = self.x, column = self.y, padx = 25, pady = 25)
 
-
 # template to create a ctk Label for corresponding box patterns
 class Label(ctk.CTkLabel):
     def __init__(self, parent, width, height, r, c):
@@ -163,7 +161,6 @@ class Label(ctk.CTkLabel):
         super().__init__(self.grid, width = self.label_width, height = self.label_height, text = '')
         # place in grid format
         super().grid(row = self.row, column = self.column)
-
 
 # template to create a ctk Frame for either a grid
 # of Boxes or a display screen
