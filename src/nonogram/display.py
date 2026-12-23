@@ -4,6 +4,7 @@ import customtkinter as ctk
 
 from widgets import Frame, Select, Toggle
 from compare import is_solved
+from builder import prompt_solution
 
 #
 class StartPage(Frame):
@@ -21,22 +22,28 @@ class StartPage(Frame):
         # colour properties
         self.bc = '#212121'
 
-        self.scale = Toggle(110, 50, self, ['2 x 2', '3 x 3'], '#2D2D2D', 
-                        '#2F498C', '#323232', '#383838', '#2A427F', 0, 0)
-        self.start = Select(110, 50, self, ['2 x 2', '3 x 3'], '#2D2D2D', 
-                        '#2F498C', '#323232', '#383838', '#2A427F', 0, 0)
-        self.options = Select(165, 60, self, 'O  P  T  I  O  N  S', 12, 
-                        '#2D4A93', '#4D6091', 2, 0)
-
         super().__init__(self.parent, self.width, 
             self.height, self.radius, self.x, 
             self.y, self.bc)
 
+        ctk.set_appearance_mode('dark')
+        self.scale = Toggle(110, 50, self, ['2 x 2', '3 x 3'], '#2D2D2D', 
+                        '#2F498C', '#323232', '#383838', '#2A427F', 0, 0)
+        self.start = Select(110, 50, self, ['2 x 2', '3 x 3'], 12, 
+                        '#2D2D2D', '#323232', 0, 0, self.toggle_pass)
+        self.options = Select(165, 60, self, 'O  P  T  I  O  N  S', 12, 
+                        '#2D4A93', '#4D6091', 2, 0)
+
+    def toggle_pass(self):
+        self.scale.set_state()
+        set_pass = int(self.scale.get().split()[0])
+        self.link.start_solve(set_pass)
 
 class SolvePage(Frame):
-    def __init__(self, parent, link):
+    def __init__(self, parent, link, scale):
         self.parent = parent
         self.link = link
+        self.scale = scale
         # display geometry
         self.width = 250
         self.height = 250
@@ -47,6 +54,16 @@ class SolvePage(Frame):
         self.y = 85
         # colour properties
         self.bc = '#212121'
+
+        super().__init__(self.parent, self.width, self.height, 
+            self.radius, self.x, self.y, self.bc)
+
+        self.grid = Frame(self, 1025, 1025, 2, 0, 0, '#2D2D2D')
+        self.solution = prompt_solution(self.scale)
+
+        self.set = Set(self.grid, self.scale, self.solution)
+        self.labels = Labels(self.grid, self.solution)
+        self.submit = Submit(self, '', self.set, 0, 1)
 
     def set_check(self):
         if is_solved(self.link.set.convert_to_bitmap(), self.link.solution):
