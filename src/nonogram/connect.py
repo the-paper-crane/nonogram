@@ -4,7 +4,7 @@ import time
 import tkinter as tk
 import customtkinter as ctk
 
-from display import StartPage, SolvePage, ResultsPage
+from interface.display import StartPage, SolvePage, ResultsPage
 from builder import prompt_solution
 
 # template to create a ctk window

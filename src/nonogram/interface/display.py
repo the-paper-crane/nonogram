@@ -1,11 +1,15 @@
 
+# libraries
+# _ interface
 import tkinter as tk
 import customtkinter as ctk
-
-from interface.widgets import Frame, Select, Toggle, Submit, Label
+# __ components
+from interface.widgets import Select, Toggle, Frame, Submit, Label
+from grid import Set, Labels
+# _ solution
 from compare import is_solved
 from builder import prompt_solution
-from grid import Set, Labels
+
 
 #
 class StartPage(Frame):
