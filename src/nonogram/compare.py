@@ -1,5 +1,5 @@
 
-from hints import convert_to_labels
+from logic.hints import convert_to_labels
 
 #
 def is_solved(set_convert: list[int], solution: list[int]):
