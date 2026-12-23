@@ -8,7 +8,7 @@ from interface.widgets import Select, Toggle, Frame, Submit, Label
 from interface.grid import Set, Labels
 # _ solution
 from compare import is_solved
-from builder import prompt_solution
+from logic.builder import prompt_solution
 
 
 #
