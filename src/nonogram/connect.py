@@ -6,7 +6,6 @@ import customtkinter as ctk
 
 from display import StartPage, SolvePage
 from builder import prompt_solution
-from grid import Set, Labels
 
 # template to create a ctk window
 class Window(ctk.CTk, tk.Tk):
@@ -49,7 +48,8 @@ class Link():
         self.start_time = time.perf_counter()
         self.display.destroy()
 
-        solve_page = SolvePage(self.window, self)
-        solve_page.grid_propagate(False)
+        solve_page = SolvePage(self.window, self, scale)
+        solve_page.grid_propagate(True)
+        self.display = solve_page
 
 
