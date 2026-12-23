@@ -1,9 +1,8 @@
 
 # library
-# _
+# _ link
 from connect import Link
 
-# _ 
 
 link = Link()
 link.set_page()
