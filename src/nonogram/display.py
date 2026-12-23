@@ -2,9 +2,10 @@
 import tkinter as tk
 import customtkinter as ctk
 
-from widgets import Frame, Select, Toggle
+from widgets import Frame, Select, Toggle, Submit
 from compare import is_solved
 from builder import prompt_solution
+from grid import Set, Labels
 
 #
 class StartPage(Frame):
