@@ -2,7 +2,7 @@
 import tkinter as tk
 import customtkinter as ctk
 
-from widgets import Frame, Select, Toggle, Submit
+from widgets import Frame, Select, Toggle, Submit, Label
 from compare import is_solved
 from builder import prompt_solution
 from grid import Set, Labels
@@ -40,6 +40,7 @@ class StartPage(Frame):
         set_pass = int(self.scale.get().split()[0])
         self.link.start_solve(set_pass)
 
+#
 class SolvePage(Frame):
     def __init__(self, parent, link, scale):
         self.parent = parent
@@ -51,8 +52,8 @@ class SolvePage(Frame):
         # edge borders
         self.radius = 2
         # positioning
-        self.x = 85
-        self.y = 85
+        self.x = 0
+        self.y = 0
         # colour properties
         self.bc = '#212121'
 
@@ -68,7 +69,31 @@ class SolvePage(Frame):
 
     def set_check(self):
         if is_solved(self.set.convert_to_bitmap(), self.solution):
-            # results_panel()
-            print('+')
+            self.link.show_results()
         else:
             print('-')
+
+#
+class ResultsPage(Frame):
+    def __init__(self, parent, link, time):
+        self.parent = parent
+        self.link = link
+        self.text = time
+        # display geometry
+        self.width = 225
+        self.height = 225
+        # edge borders
+        self.radius = 2
+        # positioning
+        self.x = 0
+        self.y = 0
+        # colour properties
+        self.bc = '#212121'
+
+        super().__init__(self.parent, self.width, self.height,
+            self.radius, self.x, self.y, self.bc)
+        
+        self.score = Label(self, 25, 25, 0, 0)
+        self.score.configure(text = f'{round(self.text, 2)}', 
+            padx = 60, pady = 60)
+

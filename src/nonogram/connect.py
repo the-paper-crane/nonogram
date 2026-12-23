@@ -4,7 +4,7 @@ import time
 import tkinter as tk
 import customtkinter as ctk
 
-from display import StartPage, SolvePage
+from display import StartPage, SolvePage, ResultsPage
 from builder import prompt_solution
 
 # template to create a ctk window
@@ -32,7 +32,7 @@ class Link():
         self.display = None
 
         self.start_time = None
-        self.end_time = None
+        self.solve_time = None
     
     def set_page(self):
         start_page = StartPage(self.window, self)
@@ -45,8 +45,13 @@ class Link():
         self.start_time = time.perf_counter()
         self.display.destroy()
 
-        solve_page = SolvePage(self.window, self, scale)
-        solve_page.grid_propagate(True)
-        self.display = solve_page
+        self.display = SolvePage(self.window, self, scale)
+        self.display.grid_propagate(True)
 
+    def show_results(self):
+        self.solve_time = time.perf_counter() - self.start_time
+        self.display.destroy()
+
+        self.display = ResultsPage(self.window, self, self.solve_time)
+        self.display.grid_propagate(False)
 
