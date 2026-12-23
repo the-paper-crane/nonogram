@@ -64,10 +64,10 @@ class SolvePage(Frame):
 
         self.set = Set(self.grid, self.scale, self.solution)
         self.labels = Labels(self.grid, self.solution)
-        self.submit = Submit(self, '', self.set, 0, 1)
+        self.submit = Submit(self, '', self.set_check, 0, 1)
 
     def set_check(self):
-        if is_solved(self.link.set.convert_to_bitmap(), self.link.solution):
+        if is_solved(self.set.convert_to_bitmap(), self.solution):
             # results_panel()
             print('+')
         else:

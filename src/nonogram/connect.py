@@ -31,9 +31,6 @@ class Link():
         self.window = Window(600, 600)
         self.display = None
 
-        self.set = None
-        self.solution = None
-
         self.start_time = None
         self.end_time = None
     
