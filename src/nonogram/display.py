@@ -29,8 +29,8 @@ class StartPage(Frame):
         ctk.set_appearance_mode('dark')
         self.scale = Toggle(110, 50, self, ['2 x 2', '3 x 3'], '#2D2D2D', 
                         '#2F498C', '#323232', '#383838', '#2A427F', 0, 0)
-        self.start = Select(110, 50, self, ['2 x 2', '3 x 3'], 12, 
-                        '#2D2D2D', '#323232', 0, 0, self.toggle_pass)
+        self.start = Select(165, 60, self, 'S T A R T', 12, 
+                        '#2D4A93', '#4D6091', 1, 0, self.toggle_pass)
         self.options = Select(165, 60, self, 'O  P  T  I  O  N  S', 12, 
                         '#2D4A93', '#4D6091', 2, 0)
 
