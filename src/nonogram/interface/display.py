@@ -7,7 +7,7 @@ import customtkinter as ctk
 from interface.widgets import Select, Toggle, Frame, Submit, Label
 from interface.grid import Set, Labels
 # _ solution
-from compare import is_solved
+from logic.compare import is_solved
 from logic.builder import prompt_solution
 
 
