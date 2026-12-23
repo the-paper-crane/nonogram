@@ -1,8 +1,11 @@
 
+# libraries
+# _ interface
 import tkinter as tk
 import customtkinter as ctk
-
+# __ components
 from interface.widgets import Box, Label
+# _ set labels
 from hints import convert_to_labels, format_labels
 
 # template to create a grid of Boxes
