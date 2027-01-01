@@ -22,8 +22,8 @@ class Box(ctk.CTkButton):
         self.row = r
         self.column = c
         # grid style
-        self.grid_space = 0
-        self.border_colour = '#303030'
+        self.grid_space = 1
+        self.border_colour = '#c9c9c9'
 
         # colours
         # colour map to states in format: [(BOX, HOVER), ...]
