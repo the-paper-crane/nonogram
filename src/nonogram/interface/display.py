@@ -18,7 +18,7 @@ class StartPage(Frame):
         self.link = link
         # display geometry
         self.width = 250
-        self.height = 250
+        self.height = 400
         # edge borders
         self.radius = 2
         # positioning
@@ -32,12 +32,14 @@ class StartPage(Frame):
             self.y, self.bc)
 
         ctk.set_appearance_mode('dark')
-        self.scale = Toggle(110, 50, self, ['2 x 2', '3 x 3'], '#2D2D2D', 
+        self.scale = Toggle(110, 50, self, ['2 x 2', '3 x 3', '4 x 4', '5 x 5'], '#2D2D2D', 
                         '#2F498C', '#323232', '#383838', '#2A427F', 0, 0)
         self.start = Select(165, 60, self, 'S T A R T', 12, 
                         '#2D4A93', '#4D6091', 1, 0, self.toggle_pass)
+        self.start.grid(pady = 3)
         self.options = Select(165, 60, self, 'O  P  T  I  O  N  S', 12, 
                         '#2D4A93', '#4D6091', 2, 0)
+        self.options.grid(pady = (3, 40))
 
     def toggle_pass(self):
         self.scale.set_state()

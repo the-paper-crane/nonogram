@@ -70,7 +70,7 @@ class Select(ctk.CTkButton):
         super().__init__(self.parent, width = self.width, height = self.height, 
                         text = self.text, font = self.style, fg_color = self.bc, 
                         hover_color = self.hc, command = self.com)
-        super().grid(row = self.x, column = self.y, padx = 43, pady = 2)
+        super().grid(row = self.x, column = self.y, padx = 40)
 
 # template to create a set of options in a toggle
 class Toggle(ctk.CTkSegmentedButton):

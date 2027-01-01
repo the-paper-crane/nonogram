@@ -38,7 +38,7 @@ class Link():
     
     def set_page(self):
         start_page = StartPage(self.window, self)
-        start_page.grid_propagate(False)
+        start_page.grid_propagate(True)
         self.display = start_page
 
         self.window.mainloop()
